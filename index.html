@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hindupriya Kokku, Software Engineer</title>
+<meta name="description" content="Software Engineer II building distributed cloud services with C#, ASP.NET Core and Azure.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f9fb;--card:#fff;--ink:#14213a;--soft:#4c5a72;--line:#d9e0ea;--accent:#1d5fd1;--on:#fff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1624;--card:#161f30;--ink:#e8edf6;--soft:#a9b5ca;--line:#2a364c;--accent:#7fabff;--on:#0f1624;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:960px;margin:auto;padding:0 22px}
+a{color:var(--accent)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.2;margin:0}
+h1{font-size:clamp(36px,6vw,54px)}
+h2{font-size:28px;margin-bottom:24px}
+h3{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:20px;padding-bottom:20px}
+nav a{text-decoration:none;color:var(--soft);font-weight:500}
+nav a:first-child{margin-right:auto;color:var(--ink);font-weight:600}
+header{padding:48px 0 40px}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+.btn{display:inline-block;padding:10px 20px;border-radius:6px;border:1px solid var(--accent);text-decoration:none;font-weight:600;margin:8px 10px 0 0}
+.btn.main{background:var(--accent);color:var(--on)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px;padding:24px 0;border-block:1px solid var(--line)}
+.stats b{display:block;font:600 32px "Source Serif 4",Georgia,serif}
+.stats span{color:var(--soft);font-size:14px}
+section{padding-top:64px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(20px,4vw,34px);margin-bottom:20px}
+.ctx{color:var(--soft);font-size:14px;margin:6px 0 18px}
+dl{display:grid;grid-template-columns:110px 1fr;gap:12px 20px;margin:0}
+dt{font-weight:600}
+dd{margin:0}
+dd ul{margin:0;padding-left:18px}
+.stack{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+@media (max-width:600px){dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:12px}}
+footer{padding-top:64px;padding-bottom:48px}
+</style>
+</head>
+<body>
+<nav class="wrap" aria-label="Sections">
+<a href="#top">Hindupriya Kokku</a>
+<a href="#experience">Experience</a>
+<a href="#project">Project</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+<main class="wrap" id="top">
+<header>
+<h1>I build reliable cloud systems for enterprise operations.</h1>
+<p class="lead">Software Engineer II at Providence India Global Center, Hyderabad, with 3+ years in C#, ASP.NET Core and Azure. I design REST APIs and event-driven workflows that replace slow, manual processes.</p>
+<a class="btn main" href="#experience">View my work</a>
+<a class="btn" href="https://www.linkedin.com/in/hindupriya-kokku-1300721b5/" target="_blank" rel="noopener">LinkedIn</a>
+</header>
+<div class="stats">
+<div><b>2,000+ to ~160</b><span>daily production exception alerts</span></div>
+<div><b>10,000+</b><span>servers decommissioned</span></div>
+<div><b>1,000+</b><span>legacy applications retired</span></div>
+<div><b>40%</b><span>better database query performance</span></div>
+</div>
+
+<section id="experience">
+<h2>Experience</h2>
+<p><strong>Providence India Global Center, Hyderabad</strong><br>
+Software Engineer II, April 2025 to present<br>
+Software Engineer, July 2023 to April 2025</p>
+<p>I also mentor interns.</p>
+
+<article>
+<h3>Application lifecycle management platform</h3>
+<p class="ctx">2024 to present. Retiring legacy applications and the infrastructure behind them</p>
+<dl>
+<dt>Problem</dt><dd>Retiring an application meant a multi-stage process across enterprise systems, with end-to-end timelines running into years.</dd>
+<dt>Solution</dt><dd><ul>
+<li>Designed REST APIs and asynchronous workflows on Azure Service Bus and Durable Functions to orchestrate each stage.</li>
+<li>Traced recurring failures with KQL telemetry and dependency analysis, then added retries with exponential backoff.</li>
+<li>Tuned execution plans, indexes and connection pooling.</li>
+<li>Migrated a monolithic React frontend to micro-frontends with Webpack Module Federation.</li>
+</ul></dd>
+<dt>Impact</dt><dd>1,000+ applications and 10,000+ servers retired. Timelines fell to about 6 months on average, or 24 to 48 hours when no data had to be retained. Daily alerts dropped from 2,000+ to about 160, and query performance improved by 40%.</dd>
+</dl>
+<p class="stack">C#, ASP.NET Core, Durable Functions, Azure Service Bus, KQL, React</p>
+</article>
+
+<article>
+<h3>Natural-language data access for operations</h3>
+<p class="ctx">Part of the lifecycle platform</p>
+<dl>
+<dt>Problem</dt><dd>The operations team depended on developer requests or raw SQL to answer questions about their own data.</dd>
+<dt>Solution</dt><dd>Integrated Microsoft Data API Builder to expose MCP tools to an agentic chat interface, with two-layer authentication (OBO and JWT), table-level and row-level access control, and deterministic PII masking.</dd>
+<dt>Impact</dt><dd>Operations staff can query data in plain English, within their access permissions.</dd>
+</dl>
+<p class="stack">Data API Builder, MCP, OBO, JWT, role-based access control</p>
+</article>
+
+<article>
+<h3>AI-assisted incident investigation</h3>
+<p class="ctx">Exception remediation, including a proof-of-concept agent</p>
+<dl>
+<dt>Problem</dt><dd>Finding a root cause means piecing together telemetry, source code and engineering documents.</dd>
+<dt>Solution</dt><dd>Built a LangChain and LangGraph proof of concept, and an Azure AI Foundry workflow that combines live KQL telemetry, repository code and documents from Azure AI Search. Compared models on quality, latency and cost.</dd>
+<dt>Outcome</dt><dd>Designed to speed up root cause analysis, propose fixes and draft pull requests for validated changes, with deterministic guardrails.</dd>
+</dl>
+<p class="stack">Azure AI Foundry, Azure AI Search, LangChain, LangGraph, RAG</p>
+</article>
+
+<article>
+<h3>Electronic data transfer</h3>
+<p class="ctx">2024 to present. End-to-end product ownership</p>
+<dl>
+<dt>Problem</dt><dd>Healthcare data had to be transferred, scanned, archived and decommissioned safely.</dd>
+<dt>Solution</dt><dd>Owned the product end to end, automating transfer, Azure provisioning, malware scanning, archival and decommissioning.</dd>
+<dt>Outcome</dt><dd>One automated workflow covering the data from transfer through decommissioning.</dd>
+</dl>
+<p class="stack">React, ASP.NET Core, Azure Functions, Durable Functions, Storage Queues</p>
+</article>
+
+<article>
+<h3>Low-code clinical registry platform</h3>
+<p class="ctx">2023. Generating disease-specific registry applications</p>
+<dl>
+<dt>Problem</dt><dd>Each disease registry needed its own application, which took significant development time.</dd>
+<dt>Solution</dt><dd>Built a platform that generates React and ASP.NET Core registry apps from Excel schemas.</dd>
+<dt>Impact</dt><dd>The NICU registry was running in under one month, with development time cut by over 80%.</dd>
+</dl>
+<p class="stack">React, ASP.NET Core, MongoDB</p>
+</article>
+</section>
+
+<section id="project">
+<h2>Personal project</h2>
+<article>
+<h3>NurseWell</h3>
+<p class="ctx">Hackathon build, October 2024</p>
+<dl>
+<dt>Problem</dt><dd>Manual nurse scheduling takes time and can overlook burnout risk.</dd>
+<dt>Solution</dt><dd>An app that automates rota creation and uses machine learning to flag schedules with a high burnout risk.</dd>
+<dt>Results</dt><dd>70% less manual scheduling effort and 95% burnout prediction accuracy in the hackathon build.</dd>
+</dl>
+</article>
+</section>
+
+<section id="skills">
+<h2>Skills</h2>
+<dl>
+<dt>Languages</dt><dd>C#, Python, C++, TypeScript, JavaScript, SQL</dd>
+<dt>Backend</dt><dd>ASP.NET Core, .NET Framework, FastAPI, Node.js, REST APIs, Data API Builder, MSAL</dd>
+<dt>Cloud</dt><dd>Azure Service Bus, Durable Functions, Azure Functions, Storage Queues</dd>
+<dt>Data</dt><dd>SQL Server, PostgreSQL, Cosmos DB, MongoDB, Snowflake</dd>
+<dt>Frontend</dt><dd>React, Redux, GraphQL, Webpack Module Federation, Jest, HTML, CSS</dd>
+<dt>AI</dt><dd>Azure AI Foundry, Azure AI Search, LangChain, LangGraph, RAG</dd>
+<dt>Practices</dt><dd>Production reliability, code reviews, unit and integration testing, object-oriented design</dd>
+</dl>
+</section>
+
+<section>
+<h2>Education and recognition</h2>
+<p><strong>B.Tech, Electrical and Electronics Engineering</strong><br>National Institute of Technology, Warangal (2019 to 2023)</p>
+<p><strong>Microsoft Certified: Azure Developer Associate (AZ-204)</strong></p>
+<p><strong>Department-Wide Spotlight Award, 2024</strong><br>For reliability improvements and reducing production alerts.</p>
+</section>
+</main>
+<footer class="wrap" id="contact">
+<h2>Get in touch</h2>
+<p>Based in Hyderabad, India.</p>
+<a class="btn main" href="mailto:hindupriyaknew@gmail.com">hindupriyaknew@gmail.com</a>
+</footer>
+</body>
+</html>
