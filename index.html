@@ -1,0 +1,1319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Hindupriya Kokku — Software Engineer II building distributed enterprise applications with C#, ASP.NET Core, Azure and React." />
+<link rel="icon" href="data:," />
+<title>Hindupriya Kokku — Software Engineer II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#141414; --bg-2:#0b0b0b; --panel:#1f1f1f; --panel-2:#2a2a2a;
+    --ink:#ffffff; --ink-2:#e5e5e5; --muted:#b3b3b3; --faint:#808080;
+    --red:#e50914; --red-dark:#b00610; --green:#46d369; --amber:#f5c518;
+    --line:rgba(255,255,255,.14);
+    --radius:6px;
+    --pad:clamp(18px,4.5vw,60px);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--red);color:#fff}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:2.5px solid #fff;outline-offset:3px;border-radius:4px}
+  .bebas{font-family:"Bebas Neue","Archivo",sans-serif;font-weight:400;letter-spacing:.04em}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* ---------- Top bar ---------- */
+  header.bar{
+    position:fixed;inset:0 0 auto 0;z-index:100;
+    display:flex;align-items:center;gap:clamp(14px,3vw,38px);
+    padding:14px var(--pad);
+    background:linear-gradient(180deg,rgba(0,0,0,.75),transparent);
+    transition:background .35s ease;
+  }
+  header.bar.solid{background:var(--bg-2);box-shadow:0 6px 24px rgba(0,0,0,.5)}
+  .wordmark{
+    font-family:"Bebas Neue",sans-serif;font-size:clamp(24px,3vw,32px);line-height:1;
+    color:#fff;letter-spacing:.06em;text-decoration:none;flex:none;
+    text-shadow:0 2px 14px rgba(0,0,0,.55);padding:4px 0;white-space:nowrap;
+  }
+  nav.links{display:flex;gap:20px;flex-wrap:nowrap}
+  nav.links a{color:var(--ink-2);text-decoration:none;font-size:14px;font-weight:500;padding:10px 2px;white-space:nowrap}
+  nav.links a:hover{color:var(--muted)}
+  @media (max-width:900px){nav.links a.hide-md{display:none}}
+  @media (max-width:640px){
+    nav.links{display:none}
+    header.bar{gap:8px}
+    .wordmark{font-size:19px;letter-spacing:.02em}
+    .bar-right{gap:2px}
+    .icon-btn{width:38px;height:38px}
+  }
+  .bar-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
+  .search-wrap{display:flex;align-items:center}
+  .search-input{
+    display:none;width:0;border:1px solid transparent;background:rgba(0,0,0,.85);color:#fff;
+    padding:9px 0;font-size:14px;font-family:inherit;border-radius:3px;
+    transition:width .3s ease,padding .3s ease;
+  }
+  .search-wrap.open .search-input{display:block}
+  .search-wrap.open .search-input{width:min(210px,42vw);opacity:1;border-color:rgba(255,255,255,.7);padding:9px 12px 9px 34px}
+  .search-wrap{position:relative}
+  .search-wrap .s-icon{position:absolute;left:9px;width:17px;height:17px;color:#fff;pointer-events:none;opacity:0;transition:opacity .2s}
+  .search-wrap.open .s-icon{opacity:1}
+  .icon-btn{
+    background:none;border:none;color:#fff;width:42px;height:42px;border-radius:50%;
+    display:grid;place-items:center;position:relative;flex:none;
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.12)}
+  .icon-btn svg{width:21px;height:21px}
+  .list-count{
+    position:absolute;top:2px;right:0;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;
+    min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 5px;
+  }
+  .list-count[hidden]{display:none}
+  .avatar{
+    width:34px;height:34px;border-radius:4px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(145deg,#3d3d3d,#1f1f1f);font-weight:900;font-size:14px;color:#fff;
+    text-decoration:none;
+  }
+
+  /* ---------- Hero / featured ---------- */
+  .hero{
+    position:relative;min-height:min(96svh,880px);display:flex;align-items:flex-end;
+    padding:130px var(--pad) clamp(70px,10vh,110px);overflow:hidden;isolation:isolate;
+    background:
+      radial-gradient(1100px 560px at 82% 8%,rgba(229,9,20,.34),transparent 58%),
+      radial-gradient(900px 600px at 8% 90%,rgba(29,70,224,.28),transparent 60%),
+      linear-gradient(180deg,#1c1c22 0%,#141414 78%);
+  }
+  .hero-art{position:absolute;inset:0;z-index:-1;opacity:.9}
+  .hero-art svg{width:100%;height:100%;display:block}
+  @media (max-width:900px){
+    .hero-art{opacity:.16}
+    .hero-art svg{transform:translateX(34%)}
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 0 0;height:46%;z-index:-1;
+    background:linear-gradient(180deg,transparent,var(--bg) 92%);
+  }
+  .hero-inner{max-width:760px;position:relative}
+  .featured-tag{
+    display:flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);
+  }
+  .featured-tag .n-mark{
+    font-family:"Bebas Neue",sans-serif;font-size:24px;color:#fff;letter-spacing:0;line-height:1;
+  }
+  .hero h1{
+    font-family:"Bebas Neue",sans-serif;font-weight:400;
+    font-size:clamp(64px,11.5vw,138px);line-height:.92;letter-spacing:.015em;
+    margin:14px 0 0;text-shadow:0 6px 34px rgba(0,0,0,.65);
+  }
+  .hero-role{margin:20px 0 0;font-size:clamp(18px,2.6vw,24px);font-weight:700;line-height:1.35;max-width:30ch;text-shadow:0 2px 16px rgba(0,0,0,.7)}
+  .hero-role .hl{color:#ff4d57}
+  .hero-desc{margin:14px 0 0;color:var(--ink-2);font-size:clamp(15.5px,2vw,17.5px);max-width:58ch;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:20px;font-size:14px;color:var(--ink-2)}
+  .match{color:var(--green);font-weight:800}
+  .meta-box{border:1px solid rgba(255,255,255,.45);padding:1px 7px;font-size:12.5px;border-radius:2px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:12px 28px;
+    border-radius:4px;font-weight:800;font-size:16.5px;text-decoration:none;border:none;
+    transition:background .18s ease,transform .18s ease;
+  }
+  .btn svg{width:24px;height:24px;flex:none}
+  .btn.play{background:#fff;color:#000}
+  .btn.play:hover{background:rgba(255,255,255,.78)}
+  .btn.info{background:rgba(109,109,110,.7);color:#fff}
+  .btn.info:hover{background:rgba(109,109,110,.45)}
+  .btn.red{background:var(--red);color:#fff}
+  .btn.red:hover{background:var(--red-dark)}
+
+  /* Viewer switcher */
+  .viewer{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .viewer span{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+  .viewer button{
+    background:rgba(0,0,0,.45);color:var(--ink-2);border:1px solid rgba(255,255,255,.35);
+    border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;min-height:40px;
+    transition:background .18s,color .18s,border-color .18s;
+  }
+  .viewer button:hover{border-color:#fff;color:#fff}
+  .viewer button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
+
+  /* Hero side rail: spotlight rotator */
+  .spotlight{
+    position:absolute;right:0;bottom:clamp(96px,16vh,150px);z-index:2;
+    display:flex;align-items:center;gap:0;
+  }
+  .spotlight .replay{
+    width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);
+    background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;margin-right:18px;
+  }
+  .spotlight .replay:hover{background:rgba(255,255,255,.16)}
+  .spotlight .replay svg{width:19px;height:19px}
+  .spotlight .label{
+    background:rgba(51,51,51,.62);border-left:3px solid #fff;color:#fff;
+    padding:9px 52px 9px 16px;font-size:14.5px;min-width:210px;
+  }
+  .spotlight .label small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;font-family:"IBM Plex Mono",monospace}
+  @media (max-width:900px){.spotlight{display:none}}
+  .hero-dots{display:flex;gap:7px;margin-top:26px}
+  .hero-dots button{width:26px;height:4px;border:none;border-radius:2px;background:rgba(255,255,255,.32);padding:0;min-height:14px;background-clip:content-box}
+  .hero-dots button[aria-current="true"]{background-color:var(--red)}
+
+  /* ---------- Rows ---------- */
+  main{position:relative;z-index:3}
+  .rows{margin-top:clamp(22px,4vh,38px);padding-bottom:10px}
+  .row{margin:0 0 clamp(30px,4.5vh,46px);position:relative;scroll-margin-top:84px}
+  .row-head{display:flex;align-items:baseline;gap:14px;padding:0 var(--pad);margin-bottom:12px}
+  .row-head h2{font-size:clamp(19px,2.6vw,25px);font-weight:800;letter-spacing:-.01em;margin:0}
+  .row-head .explore{
+    font-size:13px;font-weight:700;color:#54b9c5;text-decoration:none;opacity:0;transform:translateX(-6px);
+    transition:opacity .25s,transform .25s;white-space:nowrap;background:none;border:none;padding:6px 2px;
+  }
+  .row:hover .explore,.row:focus-within .explore{opacity:1;transform:none}
+  .row-head .hint{margin-left:auto;font-size:12.5px;color:var(--faint);font-family:"IBM Plex Mono",monospace}
+  @media (max-width:640px){.row-head .hint{display:none}.row-head .explore{opacity:1;transform:none}}
+  .track-wrap{position:relative}
+  .track{
+    display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;
+    padding:14px var(--pad) 22px;scroll-snap-type:x proximity;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .track::-webkit-scrollbar{display:none}
+  .arrow{
+    position:absolute;top:14px;bottom:22px;width:calc(var(--pad) - 6px);min-width:38px;z-index:20;
+    background:rgba(20,20,20,.55);border:none;color:#fff;display:grid;place-items:center;
+    opacity:0;transition:opacity .2s,background .2s;
+  }
+  .arrow svg{width:30px;height:30px;transition:transform .18s}
+  .arrow:hover{background:rgba(20,20,20,.82)}
+  .arrow:hover svg{transform:scale(1.3)}
+  .arrow.prev{left:0;border-radius:0 var(--radius) var(--radius) 0}
+  .arrow.next{right:0;border-radius:var(--radius) 0 0 var(--radius)}
+  .row:hover .arrow,.row:focus-within .arrow{opacity:1}
+  @media (hover:none){.arrow{display:none}}
+
+  /* ---------- Cards ---------- */
+  .card{
+    flex:0 0 clamp(252px,27vw,332px);scroll-snap-align:start;position:relative;
+    background:var(--panel);border-radius:var(--radius);overflow:visible;
+    transition:transform .32s cubic-bezier(.2,.7,.3,1.2),box-shadow .32s;cursor:pointer;
+    text-align:left;color:#fff;border:none;padding:0;font-family:inherit;
+  }
+  @media (max-width:640px){.card{flex-basis:74vw}}
+  .card:hover,.card:focus-visible{transform:scale(1.07);z-index:15;box-shadow:0 22px 44px rgba(0,0,0,.72)}
+  .card:focus-visible{outline:2.5px solid #fff;outline-offset:2px}
+  .poster{
+    position:relative;aspect-ratio:16/9;border-radius:var(--radius);overflow:hidden;
+    display:flex;flex-direction:column;justify-content:flex-end;padding:16px;
+  }
+  .poster::before{content:"";position:absolute;inset:0;background:var(--art)}
+  .poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.82))}
+  .poster .glyph{
+    position:absolute;top:12px;right:14px;z-index:2;width:40px;height:40px;border-radius:10px;
+    background:rgba(0,0,0,.42);border:1px solid rgba(255,255,255,.28);display:grid;place-items:center;color:#fff;
+  }
+  .poster .glyph svg{width:21px;height:21px}
+  .poster .badge{
+    position:absolute;top:12px;left:12px;z-index:2;background:var(--red);color:#fff;
+    font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 8px;border-radius:3px;
+  }
+  .poster .badge.amber{background:var(--amber);color:#000}
+  .poster .badge.grey{background:rgba(255,255,255,.88);color:#000}
+  .poster h3{
+    position:relative;z-index:2;margin:0;font-family:"Bebas Neue",sans-serif;font-weight:400;
+    font-size:clamp(24px,2.6vw,31px);line-height:1.02;letter-spacing:.03em;
+    text-shadow:0 3px 16px rgba(0,0,0,.8);max-width:14ch;
+  }
+  .poster .sub{position:relative;z-index:2;margin:5px 0 0;font-size:12.5px;color:var(--ink-2);font-family:"IBM Plex Mono",monospace}
+  .card-body{
+    max-height:0;opacity:0;overflow:hidden;
+    transition:max-height .32s ease,opacity .25s ease,padding .32s ease;
+    padding:0 16px;background:var(--panel);border-radius:0 0 var(--radius) var(--radius);
+  }
+  .card:hover .card-body,.card:focus-visible .card-body{max-height:240px;opacity:1;padding:14px 16px 16px}
+  @media (hover:none){
+    .card-body{max-height:none;opacity:1;padding:13px 16px 15px}
+    .card:hover{transform:none}
+  }
+  .card-actions{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+  .mini-btn{
+    width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.55);
+    background:rgba(42,42,42,.8);color:#fff;display:grid;place-items:center;flex:none;padding:0;
+    transition:border-color .15s,background .15s,color .15s;
+  }
+  .mini-btn svg{width:17px;height:17px}
+  .mini-btn:hover{border-color:#fff}
+  .mini-btn.play{background:#fff;color:#000;border-color:#fff}
+  .mini-btn.play:hover{background:rgba(255,255,255,.78)}
+  .mini-btn.in-list{background:var(--red);border-color:var(--red)}
+  .mini-btn.more{margin-left:auto}
+  .card-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--ink-2)}
+  .card-tags{display:flex;flex-wrap:wrap;gap:5px 0;margin-top:9px;font-size:13px;color:var(--ink-2)}
+  .card-tags span+span::before{content:"·";margin:0 7px;color:var(--faint)}
+  .card-desc{margin:9px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  .progress{height:4px;background:rgba(255,255,255,.28);border-radius:2px;margin-top:12px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--red);border-radius:2px}
+  .progress-note{font-size:12px;color:var(--faint);margin-top:6px}
+
+  /* Core technology cards */
+  .card.top10{flex-basis:clamp(196px,20vw,248px);background:transparent}
+  @media (max-width:640px){.card.top10{flex-basis:56vw}}
+  .top10-inner{display:flex;align-items:flex-end}
+  .top10 .num{
+    font-family:"Bebas Neue",sans-serif;font-size:clamp(120px,15vw,190px);line-height:.78;
+    color:#000;-webkit-text-stroke:4px #595959;flex:none;margin-right:-14px;position:relative;z-index:0;
+    letter-spacing:-.04em;
+  }
+  .top10 .poster{flex:1;aspect-ratio:3/4.1;z-index:1;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+  .top10 .poster h3{font-size:clamp(21px,2.2vw,27px)}
+  .top10 .card-body{display:none}
+
+  .empty-note{padding:6px var(--pad) 26px;color:var(--muted);font-size:15px}
+  .search-status{padding:0 var(--pad);color:var(--muted);font-size:14.5px;margin:-6px 0 18px}
+  .search-status b{color:#fff}
+  [hidden]{display:none!important}
+
+  /* ---------- Contact / footer ---------- */
+  .contact{padding:clamp(44px,7vh,72px) var(--pad) 30px;scroll-margin-top:84px}
+  .contact-inner{
+    max-width:860px;margin:0 auto;text-align:center;
+    background:radial-gradient(640px 300px at 50% -60px,rgba(229,9,20,.3),transparent 65%),var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:clamp(34px,6vw,58px) clamp(22px,5vw,54px);
+  }
+  .contact h2{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(38px,6vw,58px);line-height:1.02;margin:0;letter-spacing:.02em}
+  .contact p{color:var(--muted);max-width:54ch;margin:16px auto 0}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+  .copy-note{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--green);min-height:20px;margin-top:16px}
+  footer{padding:34px var(--pad) 52px;color:var(--faint);font-size:13.5px}
+  .foot-inner{max-width:980px;margin:0 auto}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:22px}
+  .foot-links a{color:var(--muted);text-decoration:none;padding:6px 0}
+  .foot-links a:hover{text-decoration:underline}
+  .foot-note{line-height:1.7}
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.72);overflow-y:auto;
+    display:grid;justify-items:center;align-items:start;padding:26px 14px 40px;
+    opacity:0;transition:opacity .15s ease;
+  }
+  .modal-backdrop.open{opacity:1}
+  .modal{
+    width:min(880px,100%);background:#181818;border-radius:10px;overflow:hidden;position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.8);transform:translateY(18px) scale(.985);
+    transition:transform .28s cubic-bezier(.2,.8,.3,1.05);
+  }
+  .modal-backdrop.open .modal{transform:none}
+  .modal-hero{position:relative;aspect-ratio:16/7.2;display:flex;align-items:flex-end;padding:clamp(20px,4vw,44px);overflow:hidden}
+  @media (max-width:640px){
+    .modal-hero{aspect-ratio:auto;min-height:360px;padding-top:58px}
+    .modal-hero h2{font-size:42px}
+    header.bar:has(.search-wrap.open) .wordmark{display:none}
+    .search-wrap.open .search-input{width:min(190px,52vw)}
+  }
+  .modal-hero::before{content:"";position:absolute;inset:0;background:var(--art)}
+  .modal-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,#181818 98%)}
+  .modal-hero-content{position:relative;z-index:2;width:100%}
+  .modal-hero h2{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(40px,7vw,72px);line-height:.96;margin:0;letter-spacing:.02em;text-shadow:0 4px 26px rgba(0,0,0,.75);max-width:16ch}
+  .modal-hero .hero-actions{margin-top:20px}
+  .modal-close{
+    position:absolute;top:16px;right:16px;z-index:5;width:40px;height:40px;border-radius:50%;
+    background:#181818;border:none;color:#fff;display:grid;place-items:center;
+  }
+  .modal-close:hover{background:#2a2a2a}
+  .modal-close svg{width:19px;height:19px}
+  .modal-body{padding:8px clamp(20px,4vw,44px) clamp(28px,4vw,42px)}
+  .modal-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px 44px}
+  @media (max-width:700px){.modal-grid{grid-template-columns:1fr}}
+  .modal-meta{display:flex;flex-wrap:wrap;gap:7px 13px;align-items:center;font-size:14px;color:var(--ink-2);margin-bottom:16px}
+  .modal-desc{margin:0;color:var(--ink-2);font-size:16px;line-height:1.65}
+  .modal h3{font-size:17px;margin:28px 0 12px;font-weight:800}
+  .modal ul{margin:0;padding:0;list-style:none}
+  .modal li{position:relative;padding:0 0 12px 24px;color:var(--ink-2);font-size:15px;line-height:1.6}
+  .modal li::before{content:"";position:absolute;left:3px;top:10px;width:7px;height:7px;border-radius:2px;background:var(--red);transform:rotate(45deg)}
+  .modal li b{color:#fff}
+  .side-fact{font-size:14px;color:var(--muted);line-height:1.65;margin:0 0 14px}
+  .side-fact b{color:var(--faint);font-weight:500}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:12.5px;padding:6px 11px;border:1px solid rgba(255,255,255,.32);border-radius:999px;color:var(--ink-2)}
+  .episode{
+    display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+    padding:16px 10px;border-top:1px solid var(--line);border-radius:6px;
+  }
+  .episode:hover{background:#242424}
+  .episode .ep-no{font-size:22px;color:var(--muted);font-weight:500;padding-top:2px;min-width:26px;text-align:center}
+  .episode h4{margin:0;font-size:15.5px}
+  .episode p{margin:4px 0 0;color:var(--muted);font-size:14px;line-height:1.55}
+
+  /* ---------- Metrics strip ---------- */
+  .metrics{padding:6px var(--pad) 8px;position:relative;z-index:4;margin-top:clamp(-64px,-7vh,-40px)}
+  .metrics-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  @media (max-width:900px){.metrics-grid{grid-template-columns:repeat(2,1fr)}.metrics-grid button:last-child{grid-column:span 2}}
+  .metric{
+    text-align:left;background:linear-gradient(160deg,rgba(229,9,20,.20),rgba(255,255,255,.045) 55%);
+    border:1px solid var(--line);border-radius:8px;color:#fff;padding:18px 18px 16px;min-height:118px;
+    transition:border-color .18s,background .18s,transform .18s;
+  }
+  .metric:hover{border-color:rgba(255,255,255,.55);transform:translateY(-3px)}
+  .metric b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(34px,4.4vw,50px);line-height:1;letter-spacing:.02em}
+  .metric span{display:block;color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:7px}
+  .metric small{display:block;color:#ff6b73;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:10px}
+
+  /* ---------- Journey timeline ---------- */
+  .journey{padding:clamp(38px,6vh,64px) var(--pad);scroll-margin-top:84px}
+  .journey h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;margin:0 0 6px;letter-spacing:-.01em}
+  .journey .lede{color:var(--muted);margin:0 0 26px;max-width:62ch}
+  .journey-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:stretch}
+  @media (max-width:820px){.journey-grid{grid-template-columns:1fr}}
+  .timeline{display:flex;flex-direction:column;gap:0}
+  .tl-btn{
+    display:grid;grid-template-columns:118px 22px 1fr;gap:12px;align-items:start;text-align:left;
+    background:none;border:none;color:#fff;padding:13px 10px;border-radius:8px;position:relative;
+  }
+  .tl-btn:hover{background:rgba(255,255,255,.06)}
+  .tl-btn[aria-pressed="true"]{background:rgba(229,9,20,.14)}
+  .tl-btn .when{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--muted);padding-top:3px}
+  .tl-btn .dot{width:13px;height:13px;border-radius:50%;background:#555;margin-top:4px;position:relative;z-index:1;justify-self:center}
+  .tl-btn[aria-pressed="true"] .dot{background:var(--red);box-shadow:0 0 0 5px rgba(229,9,20,.25)}
+  .tl-btn:not(:last-child) .dot::after{content:"";position:absolute;left:50%;top:15px;width:2px;height:52px;background:rgba(255,255,255,.18);transform:translateX(-50%)}
+  .tl-btn .what{font-weight:800;font-size:16px;line-height:1.35}
+  .tl-btn .where{display:block;color:var(--muted);font-weight:500;font-size:13.5px;margin-top:2px}
+  @media (max-width:520px){.tl-btn{grid-template-columns:82px 18px 1fr;gap:8px;padding:12px 4px}}
+  .journey-panel{
+    background:radial-gradient(520px 260px at 90% -40px,rgba(229,9,20,.32),transparent 65%),var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:clamp(24px,4vw,38px);display:flex;flex-direction:column;
+  }
+  .journey-panel .jp-when{font-family:"IBM Plex Mono",monospace;color:#ff6b73;font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+  .journey-panel h3{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(34px,4.6vw,50px);line-height:1;margin:12px 0 0;letter-spacing:.02em}
+  .journey-panel p{color:var(--ink-2);line-height:1.65;margin:16px 0 0}
+  .journey-panel .jp-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .journey-panel .btn{align-self:flex-start;margin-top:auto;padding-top:12px}
+  .journey-panel .jp-spacer{height:26px}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,80px);z-index:300;background:#fff;color:#000;font-weight:700;font-size:14.5px;
+    padding:13px 22px;border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.55);
+    transition:transform .35s cubic-bezier(.2,.8,.3,1.1);max-width:calc(100vw - 32px);text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="bar" id="topBar">
+  <a class="wordmark" href="#top" aria-label="Hindupriya Kokku — home">HINDUPRIYA KOKKU</a>
+  <nav class="links" aria-label="Sections">
+    <a href="#row-experience">Experience</a>
+    <a href="#row-projects">Personal Projects</a>
+    <a href="#row-about">About Me</a>
+    <a href="#journey" class="hide-md">Journey</a>
+    <a href="#row-skills" class="hide-md">Skills</a>
+    <a href="#row-education" class="hide-md">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="bar-right">
+    <div class="search-wrap" id="searchWrap">
+      <svg class="s-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search-input" id="searchInput" type="search" placeholder="Titles, skills, technologies…" aria-label="Search portfolio" />
+      <button class="icon-btn" id="searchBtn" type="button" aria-label="Search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+    </div>
+    <button class="icon-btn" id="myListBtn" type="button" aria-label="My List">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z"/></svg>
+      <span class="list-count" id="listCount" hidden>0</span>
+    </button>
+    <a class="avatar" href="#contact" aria-label="Hindupriya Kokku — contact">H</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ FEATURED HERO ============ -->
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e50914" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#e50914" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g stroke="rgba(255,255,255,.13)" stroke-width="1.4" fill="none">
+          <path d="M980 150 H1240 V330 H1470"/>
+          <path d="M900 330 H1140 V520 H1400"/>
+          <path d="M1040 520 H1300 V700"/>
+          <path d="M1240 150 V520"/>
+          <path d="M820 700 H1080"/>
+        </g>
+        <g fill="rgba(10,10,14,.72)" stroke="rgba(255,255,255,.34)" stroke-width="1.4">
+          <rect x="1060" y="108" width="180" height="84" rx="12"/>
+          <rect x="1290" y="288" width="180" height="84" rx="12"/>
+          <rect x="960" y="478" width="180" height="84" rx="12"/>
+          <rect x="1210" y="658" width="180" height="84" rx="12"/>
+          <rect x="760" y="288" width="180" height="84" rx="12"/>
+        </g>
+        <g font-family="IBM Plex Mono, monospace" font-size="21" fill="rgba(255,255,255,.88)" text-anchor="middle">
+          <text x="1150" y="145">ASP.NET Core</text>
+          <text x="1150" y="173" font-size="15" fill="rgba(255,255,255,.5)">REST APIs · C#</text>
+          <text x="1380" y="325">Service Bus</text>
+          <text x="1380" y="353" font-size="15" fill="rgba(255,255,255,.5)">events · queues</text>
+          <text x="1050" y="515">Durable Functions</text>
+          <text x="1050" y="543" font-size="15" fill="rgba(255,255,255,.5)">orchestration</text>
+          <text x="1300" y="695">Telemetry</text>
+          <text x="1300" y="723" font-size="15" fill="rgba(255,255,255,.5)">KQL · alerting</text>
+          <text x="850" y="325">React</text>
+          <text x="850" y="353" font-size="15" fill="rgba(255,255,255,.5)">micro-frontends</text>
+        </g>
+        <g fill="#e50914">
+          <circle cx="980" cy="150" r="6"/><circle cx="1470" cy="330" r="6"/>
+          <circle cx="900" cy="330" r="6"/><circle cx="1300" cy="700" r="6"/>
+        </g>
+        <rect x="0" y="0" width="1600" height="900" fill="url(#beam)" opacity=".16"/>
+      </svg>
+    </div>
+
+    <div class="hero-inner">
+      <p class="featured-tag"><span class="n-mark" aria-hidden="true">H</span> Software Engineer II · Hyderabad</p>
+      <h1>Hindupriya Kokku</h1>
+      <p class="hero-role">Software Engineer II building <span class="hl">distributed enterprise applications</span> with C#, ASP.NET Core, Azure and React.</p>
+      <div class="hero-meta" aria-label="Profile highlights">
+        <span class="match">Providence India Global Center</span>
+        <span>2023 — Present</span>
+        <span class="meta-box">SE II</span>
+        <span>Hyderabad, India</span>
+        <span class="meta-box">AZ-204</span>
+        <span>B.Tech, NIT Warangal</span>
+      </div>
+      <p class="hero-desc" id="heroDesc">3+ years of end-to-end product development in healthcare technology. My work has helped retire 1,000+ legacy applications and 10,000+ servers, cut daily production alerts from 2,000+ to about 160, and automate secure healthcare data transfer at scale.</p>
+      <div class="hero-actions">
+        <a class="btn play" href="#row-experience">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>
+          View my work
+        </a>
+        </div>
+
+      <div class="viewer" role="group" aria-label="Choose a focus area">
+        <span>Explore</span>
+        <button type="button" data-viewer="overview" aria-pressed="true">Overview</button>
+        <button type="button" data-viewer="projects" aria-pressed="false">Personal Projects</button>
+        <button type="button" data-viewer="experience" aria-pressed="false">Experience</button>
+      </div>
+
+      <div class="hero-dots" id="heroDots" role="group" aria-label="Highlights"></div>
+    </div>
+
+    <div class="spotlight" aria-hidden="true">
+      <button class="replay" id="spotNext" type="button" tabindex="-1" aria-label="Next highlight">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg>
+      </button>
+      <div class="label"><small>Highlight</small><span id="spotLabel">Enterprise Lifecycle Platform</span></div>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT IN NUMBERS ============ -->
+  <section class="metrics" aria-label="Impact in numbers">
+    <div class="metrics-grid">
+      <button class="metric" type="button" data-open-id="lifecycle"><b>1,000+</b><span>legacy applications retired through automated workflows</span><small>Tap to explore</small></button>
+      <button class="metric" type="button" data-open-id="lifecycle"><b>10,000+</b><span>servers decommissioned across Azure and physical infrastructure</span><small>Tap to explore</small></button>
+      <button class="metric" type="button" data-open-id="lifecycle"><b>2,000+ → ~160</b><span>daily production exception alerts after reliability work</span><small>Tap to explore</small></button>
+      <button class="metric" type="button" data-open-id="lifecycle"><b>+40%</b><span>database query performance improvement</span><small>Tap to explore</small></button>
+      <button class="metric" type="button" data-open-id="registry"><b>&gt;80%</b><span>reduction in clinical registry development time</span><small>Tap to explore</small></button>
+    </div>
+  </section>
+
+  <!-- ============ ROWS ============ -->
+  <div class="rows" id="rows">
+    <p class="search-status" id="searchStatus" hidden></p>
+    <div id="rowsRoot"></div>
+    <p class="empty-note" id="emptyNote" hidden>No titles match your search. Try “Azure”, “React”, or “reliability”.</p>
+  </div>
+
+  <!-- ============ JOURNEY ============ -->
+  <section class="journey" id="journey" aria-label="My journey">
+    <h2>My Journey So Far</h2>
+    <p class="lede">The resume covers the work. This is the path behind it — pick a chapter.</p>
+    <div class="journey-grid">
+      <div class="timeline" id="timeline" role="group" aria-label="Journey chapters"></div>
+      <article class="journey-panel" aria-live="polite">
+        <span class="jp-when" id="jpWhen"></span>
+        <h3 id="jpTitle"></h3>
+        <p id="jpBody"></p>
+        <div class="jp-tags" id="jpTags"></div>
+        <div class="jp-spacer"></div>
+        <button class="btn info" type="button" id="jpOpen">Open this chapter</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <h2>Ready when you are.</h2>
+      <p>I'm based in Hyderabad, India, and applying to roles globally. Email or LinkedIn reaches me directly — I read everything myself.</p>
+      <div class="contact-actions">
+        <a class="btn red" href="mailto:hindupriyaknew@gmail.com">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>
+          hindupriyaknew@gmail.com
+        </a>
+        <button class="btn info" type="button" id="copyEmail">Copy email</button>
+        <a class="btn info" href="https://www.linkedin.com/in/hindupriya-kokku-1300721b5/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-links">
+      <a href="#row-projects">Personal Projects</a>
+      <a href="#row-experience">Professional Experience</a>
+      <a href="#row-about">About Me</a>
+      <a href="#journey">My Journey</a>
+      <a href="#row-skills">Technical Skills</a>
+      <a href="#row-education">Education &amp; Recognition</a>
+      <a href="https://www.linkedin.com/in/hindupriya-kokku-1300721b5/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:hindupriyaknew@gmail.com">Email</a>
+    </div>
+    <p class="foot-note">© <span id="year">2026</span> Hindupriya Kokku · Hyderabad, India<br />
+    Impact numbers here match my resume. Company systems are described by what they do, not by internal process or security detail.</p>
+  </div>
+</footer>
+
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ================= DATA (public-safe: impact generalized) ================= */
+  var ART = {
+    red:   "radial-gradient(420px 240px at 85% 0%,rgba(229,9,20,.85),transparent 62%),linear-gradient(140deg,#3a0d12,#14141c 72%)",
+    blue:  "radial-gradient(420px 240px at 85% 0%,rgba(29,70,224,.9),transparent 62%),linear-gradient(140deg,#0d1b3a,#12141c 72%)",
+    teal:  "radial-gradient(420px 240px at 85% 0%,rgba(10,160,150,.85),transparent 62%),linear-gradient(140deg,#06302d,#12161c 72%)",
+    violet:"radial-gradient(420px 240px at 85% 0%,rgba(124,58,237,.85),transparent 62%),linear-gradient(140deg,#241040,#14121c 72%)",
+    amber: "radial-gradient(420px 240px at 85% 0%,rgba(245,158,11,.8),transparent 62%),linear-gradient(140deg,#3a2706,#171410 72%)",
+    green: "radial-gradient(420px 240px at 85% 0%,rgba(34,160,80,.85),transparent 62%),linear-gradient(140deg,#0a2e1a,#11160f 72%)",
+    slate: "radial-gradient(420px 240px at 85% 0%,rgba(100,116,139,.95),transparent 62%),linear-gradient(140deg,#1e293b,#12141a 72%)",
+    pink:  "radial-gradient(420px 240px at 85% 0%,rgba(219,39,119,.8),transparent 62%),linear-gradient(140deg,#38091f,#171017 72%)"
+  };
+  var ICONS = {
+    layers:'<path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    transfer:'<path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/>',
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    pulse:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    puzzle:'<path d="M9 4a2.5 2.5 0 1 1 5 0h4v5a2.5 2.5 0 1 0 0 5v5h-5a2.5 2.5 0 1 1-5 0H4v-5a2.5 2.5 0 1 0 0-5V4Z"/>',
+    users:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M18.5 14.9c1.6.8 2.5 2.4 2.5 4.6"/>',
+    search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M8.5 13.5h.01M15.5 13.5h.01M9 17h6"/>',
+    shield:'<path d="M12 3 5 5.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5L12 3Z"/><path d="m9 11.5 2 2 4-4"/>',
+    code:'<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/>',
+    server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    cloud:'<path d="M7 18a4.5 4.5 0 0 1-.4-9A6 6 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18H7Z"/>',
+    monitor:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M9 21h6M12 17v4"/>',
+    db:'<ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    wrench:'<path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7Z"/>',
+    check:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+    spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+    cap:'<path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/>',
+    award:'<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>',
+    star:'<path d="M12 3l2.7 5.6 6.1.8-4.4 4.3 1 6.1L12 16.9 6.6 19.8l1-6.1L3.2 9.4l6.1-.8L12 3Z"/>',
+    book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+    telescope:'<path d="m10 10 7-7 4 4-7 7"/><path d="m14 6 4 4M9 15l-4 6M13 13l3 7M9.5 14.5 6 11"/>',
+    music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+    heart:'<path d="M12 20.5 4.7 13a4.8 4.8 0 0 1 6.8-6.8l.5.5.5-.5a4.8 4.8 0 0 1 6.8 6.8L12 20.5Z"/>',
+    compass:'<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/>'
+  };
+  function icon(name){
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.layers)+'</svg>';
+  }
+
+  var ITEMS = [
+    /* ---- Professional experience ---- */
+    { id:"lifecycle", row:"experience", art:"red", icon:"layers", badge:"Flagship",
+      title:"Enterprise Lifecycle Platform", sub:"Providence · Flagship platform",
+      meta:["2024 — Present","SE II","Distributed systems"],
+      tags:["Event-driven","Async workflows","Production reliability"],
+      desc:"Turned application retirement from a years-long process into one that averages 6 months.",
+      detail:"The problem: retiring a legacy application and its servers meant a multi-stage process across enterprise systems, taking years end to end. I designed REST APIs and event-driven workflows that automate it, bringing timelines to about 6 months, or 24 to 48 hours where no data had to be retained.",
+      bullets:[
+        "Automated retirement of <b>1,000+ legacy applications</b> and decommissioning of <b>10,000+ servers</b> across Azure and physical infrastructure, including VMs.",
+        "Designed <b>REST APIs and asynchronous, event-driven workflows</b> with Azure Service Bus and Durable Functions to coordinate secure, multi-stage decommissioning, with data backup when needed.",
+        "Cut daily production exception alerts from <b>2,000+ to about 160</b> through root-cause analysis, KQL-based telemetry investigation, dependency tracing, and exponential backoff retry strategies.",
+        "Improved database query performance by <b>40%</b> through execution-plan analysis, index optimization, and connection-pooling tuning.",
+        "Migrated a monolithic React frontend to <b>micro-frontends</b> with Webpack Module Federation."
+      ],
+      side:[["Period","2024 — Present"],["Role","Software Engineer II"],["Organisation","Providence India Global Center"],["Impact","1,000+ applications and 10,000+ servers retired; alerts 2,000+ to ~160 daily"]],
+      stack:["C#","ASP.NET Core","Azure Durable Functions","Azure Service Bus","React","KQL"] },
+    { id:"edt", row:"experience", art:"teal", icon:"transfer", badge:"End-to-end",
+      title:"Secure Data Transfer", sub:"Providence · Healthcare data",
+      meta:["2024 — Present","Full-stack ownership","Healthcare"],
+      tags:["Secure automation","Validation","Safe copying"],
+      desc:"Automated secure transfer of sensitive healthcare data at scale — very large files and very high file volumes, validated and copied safely.",
+      detail:"The main point of this product is automation: secure, automated transfer of sensitive healthcare data files at scale. It handles very large files as well as very high volumes of files, and it scales up as demand grows. Every transfer is validated for malicious files and correct file format, then copied safely, with archival and decommissioning automated around it — replacing manual operational steps with orchestrated workflows across healthcare environments.",
+      bullets:[
+        "<b>Owned end-to-end development</b>, building full-stack features across React and ASP.NET Core.",
+        "Built automated secure transfer that handles <b>very large files and very high file volumes</b>, scaling up as transfer demand grows.",
+        "Automated <b>validation for malicious files and file format, safe copying</b>, archival, and decommissioning with Azure Functions, Storage Queues, and Durable Functions.",
+        "Collaborated with the Cyber Team on <b>secure external client connectivity</b>.",
+        "Streamlined secure data exchange while reducing manual operational effort."
+      ],
+      side:[["Period","2024 — Present"],["Role","End-to-end product ownership"],["Domain","Healthcare data operations"],["Impact","Secure automated transfer at scale, with validation and safe copying"]],
+      stack:["React","ASP.NET Core","Azure Functions","Storage Queues","Durable Functions"] },
+    { id:"registry", row:"experience", art:"violet", icon:"grid", badge:"Platform",
+      title:"Low-Code Clinical Registry", sub:"Providence · Platform thinking",
+      meta:["2023","Low-code","Clinical registries"],
+      tags:["Code generation","React","MongoDB"],
+      desc:"Generates disease-specific registry applications from structured Excel schemas, cutting development time by more than 80%.",
+      detail:"A low-code platform that generates disease-specific registry applications from structured Excel schemas. Each registry keeps a consistent structure while its fields come from the schema, cutting clinical registry development time by more than 80%.",
+      bullets:[
+        "Developed a platform that <b>generates React frontends and ASP.NET Core backends</b> from structured Excel schemas.",
+        "Designed the generation approach so each registry stays consistent while its fields are schema-defined.",
+        "Cut registry development timelines by <b>more than 80%</b>, launching a new clinical registry in a fraction of the usual build time."
+      ],
+      side:[["Period","2023"],["Role","Platform developer"],["Domain","Clinical registries"],["Impact","Development time cut by more than 80%"]],
+      stack:["React","ASP.NET Core","MongoDB"] },
+    { id:"dab", row:"experience", art:"blue", icon:"db", badge:"Recent",
+      title:"Ask Your Data", sub:"Providence · Natural-language access",
+      meta:["Lifecycle platform","Data API Builder","MCP"], tags:["Agentic chat","Access control","PII masking"],
+      desc:"The operations team now asks questions in plain English instead of raising dev requests or running raw SQL.",
+      detail:"The problem: every data question from the operations team needed a developer or hand-written SQL. I integrated Microsoft Data API Builder into our product to expose MCP tools for an agentic chat interface, so the team can query data in natural language without giving up security.",
+      bullets:["Added <b>two-layer authentication</b> with OBO and JWT.","Enforced <b>role-based access</b> at table and row level.","Wrote custom deterministic logic to <b>mask PII</b>."],
+      side:[["Part of","Enterprise Lifecycle Platform"],["Impact","Self-service data access for operations"]],
+      stack:["Data API Builder","MCP","OBO","JWT","RBAC"] },
+    { id:"ai", row:"experience", art:"amber", icon:"bot", badge:"AI",
+      title:"AI Incident Investigator", sub:"Providence · Exception remediation",
+      meta:["Azure AI Foundry","LangGraph","RAG"], tags:["Root cause analysis","Guardrails"],
+      desc:"Connects live telemetry, code and engineering docs to speed up root cause analysis.",
+      detail:"The problem: investigating an incident means piecing together telemetry, repository code and engineering documents. I built an Azure AI Foundry workflow that brings them together to speed root cause analysis, propose fixes and draft pull requests for validated changes, with deterministic guardrails.",
+      bullets:["Built a <b>proof-of-concept agent</b> with LangChain and LangGraph for retrieval, reasoning and tool calls.","Combined <b>live KQL telemetry</b>, repository code and docs through Azure AI Search.","Evaluated models on <b>quality, latency and cost</b>."],
+      side:[["Focus","Faster incident investigation"]],
+      stack:["Azure AI Foundry","Azure AI Search","LangChain","LangGraph","KQL"] },
+
+    /* ---- Personal projects: real work only ---- */
+    { id:"nursewell", row:"projects", status:"completed", art:"green", icon:"heart", badge:"Hackathon · Oct 2024",
+      title:"NurseWell", sub:"Hackathon project · Nurse well-being",
+      meta:["Oct 2024","Hackathon","Completed"],
+      tags:["Nurse scheduling","Well-being","ML prediction"],
+      desc:"A nurse scheduling and well-being app from an October 2024 hackathon: 70% less manual scheduling, with ML burnout prediction at 95% accuracy.",
+      detail:"NurseWell is a real hackathon build from October 2024, made for the people who keep hospitals running. It tackles nurse scheduling and well-being together: automating the rota work that used to be manual, and flagging burnout risk early so schedules can be adjusted before people burn out.",
+      bullets:[
+        "Cut <b>manual scheduling effort by 70%</b> by automating nurse rota creation.",
+        "Built <b>ML burnout prediction at 95% accuracy</b> to flag at-risk schedules early.",
+        "Designed around nurse well-being, not just shift coverage."
+      ],
+      side:[["When","October 2024"],["Type","Hackathon project"],["Impact","70% less manual scheduling; 95% burnout-prediction accuracy"]],
+      stack:["Scheduling automation","Machine learning"], progress:100, progressNote:"Completed — hackathon build, Oct 2024" },
+    /* ---- Technical skills ---- */
+    { id:"sk-lang", row:"skills", art:"blue", icon:"code", title:"Languages", sub:"Core toolkit",
+      meta:["Daily drivers"], tags:["C#","Python","TypeScript"],
+      desc:"C#, C++, Python, TypeScript, JavaScript, and SQL.",
+      detail:"The languages I work in, led by C# for enterprise backends and TypeScript for React frontends, with Python for services and personal builds.",
+      bullets:["<b>C#</b> for production enterprise systems.","<b>TypeScript and JavaScript</b> for React frontends.","<b>Python</b> for services and personal projects.","<b>C++ and SQL</b> from foundations through daily querying."],
+      side:[["Primary","C# · TypeScript · Python"]],
+      stack:["C#","C++","Python","TypeScript","JavaScript","SQL"] },
+    { id:"sk-backend", row:"skills", art:"red", icon:"server", title:"Backend & APIs", sub:"ASP.NET Core · REST",
+      meta:["Production"], tags:["ASP.NET Core","REST APIs","MSAL"],
+      desc:"ASP.NET Core, .NET Framework, Node.js, FastAPI, REST APIs, Data API Builder, and MSAL.",
+      detail:"Backend services and APIs for enterprise systems, including authentication and access control with MSAL and data access through Data API Builder.",
+      bullets:["<b>ASP.NET Core</b> REST APIs as the production backbone.","<b>MSAL</b> authentication and role-based access.","<b>Data API Builder (DAB)</b> integration for data access.","Node.js and FastAPI where they fit the job."],
+      side:[["Primary","ASP.NET Core"]],
+      stack:["ASP.NET Core",".NET Framework","Node.js","FastAPI","REST APIs","Data API Builder (DAB)","MSAL"] },
+    { id:"sk-cloud", row:"skills", art:"teal", icon:"cloud", title:"Distributed Systems & Cloud", sub:"Azure · Event-driven",
+      meta:["Azure","Async by design"], tags:["Durable Functions","Service Bus"],
+      desc:"Azure Durable Functions, Service Bus, Azure Functions, and Storage Queues.",
+      detail:"Asynchronous, event-driven architecture on Azure: queues and topics for events, Durable Functions for multi-stage orchestration, and retries designed in from the start.",
+      bullets:["<b>Azure Service Bus</b> for events and queues.","<b>Durable Functions</b> for multi-stage workflow orchestration.","<b>Azure Functions and Storage Queues</b> for background processing."],
+      side:[["Certification","Microsoft Certified: Azure Developer Associate (AZ-204)"]],
+      stack:["Azure Durable Functions","Azure Service Bus","Azure Functions","Storage Queues"] },
+    { id:"sk-frontend", row:"skills", art:"pink", icon:"monitor", title:"Frontend", sub:"React · Micro-frontends",
+      meta:["Production"], tags:["React","Redux","Jest"],
+      desc:"React, Redux, TypeScript, Webpack Module Federation, Jest, and GraphQL.",
+      detail:"React frontends for enterprise products, including a migration from a monolith to micro-frontends with Webpack Module Federation.",
+      bullets:["<b>React and Redux</b> for complex enterprise interfaces.","<b>Webpack Module Federation</b> for micro-frontend architecture.","Jest testing and GraphQL where the product needs them."],
+      side:[["Primary","React · TypeScript"]],
+      stack:["React.js","Redux","HTML5","CSS3","Webpack Module Federation","Jest","GraphQL"] },
+    { id:"sk-db", row:"skills", art:"amber", icon:"db", title:"Databases", sub:"SQL & NoSQL",
+      meta:["Production"], tags:["SQL Server","Cosmos DB","MongoDB"],
+      desc:"SQL Server, Cosmos DB, MongoDB, and Snowflake, with query performance tuning.",
+      detail:"Relational and document databases in production, including execution-plan analysis, index optimization, and connection-pooling tuning on SQL Server.",
+      bullets:["<b>SQL Server</b> with performance tuning in production.","<b>Cosmos DB and MongoDB</b> for document workloads.","Snowflake for analytics data."],
+      side:[["Focus","Query performance and data modelling"]],
+      stack:["SQL Server","Cosmos DB","MongoDB","Snowflake"] },
+    { id:"sk-tools", row:"skills", art:"slate", icon:"wrench", title:"Developer Tools", sub:"Everyday workflow",
+      meta:["Daily"], tags:["Git","Visual Studio"],
+      desc:"Git, GitHub, GitHub Copilot, and Visual Studio.",
+      detail:"The everyday toolkit: Git-based collaboration, Visual Studio for .NET development, and AI-assisted coding with GitHub Copilot.",
+      bullets:["<b>Git and GitHub</b> for collaboration and reviews.","<b>Visual Studio</b> for .NET development.","GitHub Copilot as a coding assistant."],
+      side:[["Workflow","Reviews, branches, CI-friendly habits"]],
+      stack:["Git","GitHub","GitHub Copilot","Visual Studio"] },
+    { id:"sk-practice", row:"skills", art:"green", icon:"check", title:"Engineering Practices", sub:"Quality habits",
+      meta:["Team practice"], tags:["Code reviews","Testing","OOP"],
+      desc:"Code reviews, unit and integration testing, and object-oriented design.",
+      detail:"The practices behind the platforms: rigorous reviews, tests at unit and integration level, and object-oriented design that keeps large systems understandable.",
+      bullets:["<b>Code reviews</b> that catch design issues early.","<b>Unit and integration testing</b> on production systems.","Object-oriented design for maintainable services."],
+      side:[["Habit","Ship it, measure it, improve it"]],
+      stack:["Code reviews","Unit & integration testing","Object-oriented design"] },
+    { id:"sk-ai", row:"skills", art:"violet", icon:"spark", title:"AI / GenAI", sub:"Supporting skills",
+      meta:["Skills"], tags:["Azure AI Foundry","LangGraph","RAG"],
+      desc:"Azure AI Foundry, Azure AI Search, LangChain, LangGraph, and RAG.",
+      detail:"Supporting skills alongside my full-stack core: Azure AI services and the LangChain and LangGraph ecosystem.",
+      bullets:["<b>Azure AI Foundry and Azure AI Search</b>.","<b>LangChain and LangGraph</b> for agent workflows.","<b>RAG</b> patterns for grounded answers."],
+      side:[["Note","Supporting skills; my core identity is full-stack engineering"]],
+      stack:["Azure AI Foundry","Azure AI Search","LangChain","LangGraph","RAG"] },
+
+    /* ---- About me (beyond the resume) ---- */
+    { id:"about-nit", row:"about", art:"blue", icon:"cap", badge:"2019 — 2023",
+      title:"From EEE to Enterprise Software", sub:"NIT Warangal · The origin story",
+      meta:["NIT Warangal","B.Tech EEE"], tags:["Systems thinking","Foundations"],
+      desc:"I studied Electrical and Electronics Engineering at NIT Warangal. The systems thinking stuck; software is where it found its home.",
+      detail:"My degree is in Electrical and Electronics Engineering from the National Institute of Technology, Warangal (2019–2023). Circuits taught me to think in systems: inputs, feedback, failure modes. Distributed software turned out to be the same discipline at a different scale, and it is where I have built my career since graduating.",
+      bullets:[
+        "<b>B.Tech in Electrical and Electronics Engineering</b>, NIT Warangal, 2019–2023.",
+        "Carried an engineer's habit into software: understand the system, measure, then fix.",
+        "Joined Providence in July 2023 and was promoted to <b>Software Engineer II</b> in April 2025."
+      ],
+      side:[["Institution","National Institute of Technology, Warangal"],["Now","Software Engineer II, Hyderabad"]],
+      stack:["B.Tech","EEE","Systems thinking"] },
+    { id:"about-clubs", row:"about", art:"violet", icon:"users", badge:"Campus life",
+      title:"Clubs, Comics & Community", sub:"Anime/Comics Club · Astronomy Club",
+      meta:["Additional Secretary","Joint Secretary"], tags:["Leadership","Community"],
+      desc:"Additional Secretary of the Anime and Comics Club and Joint Secretary of the Astronomy Club at NIT Warangal.",
+      detail:"Campus life was not only coursework. I served as Additional Secretary of the Anime and Comics Club and Joint Secretary of the Astronomy Club at NIT Warangal: running events, building community, and learning how much of engineering is really about people showing up for each other.",
+      bullets:[
+        "<b>Anime and Comics Club</b> — Additional Secretary.",
+        "<b>Astronomy Club</b> — Joint Secretary.",
+        "Event organisation and community building alongside a full engineering degree."
+      ],
+      side:[["Where","NIT Warangal"],["Roles","Additional Secretary · Joint Secretary"]],
+      stack:["Leadership","Community","Events"] },
+    { id:"about-stories", row:"about", art:"pink", icon:"book",
+      title:"Fiction, Anime & Comics", sub:"Stories are my fuel",
+      meta:["Fiction","Anime","Comics"], tags:["Storytelling","Imagination"],
+      desc:"Fiction, anime, and comics are how I recharge — and honestly, part of why I like building products people actually enjoy using.",
+      detail:"I love fiction, anime, and comics. Good stories are engineered too: structure, pacing, payoff. It is the same instinct I bring to product work, where the best systems feel effortless to the people using them. This portfolio's streaming-service design is not an accident.",
+      bullets:[
+        "Fiction reader, anime watcher, comics fan — in roughly that rotation.",
+        "Story structure is product structure: setup, tension, resolution.",
+        "Yes, the Netflix-style portfolio was my idea."
+      ],
+      side:[["Interests","Fiction · Anime · Comics"]],
+      stack:["Fiction","Anime","Comics"] },
+    { id:"about-astronomy", row:"about", art:"slate", icon:"telescope",
+      title:"Looking Up", sub:"Astronomy · Curiosity",
+      meta:["Astronomy Club","Joint Secretary"], tags:["Curiosity","Perspective"],
+      desc:"Astronomy Club Joint Secretary at NIT Warangal. Nothing recalibrates a production incident like the scale of the universe.",
+      detail:"As Joint Secretary of the Astronomy Club at NIT Warangal, I spent nights with telescopes and people who ask big questions. That curiosity never left. It is the same itch that makes me trace a failing dependency chain at 2 a.m. until the root cause makes sense.",
+      bullets:[
+        "<b>Astronomy Club Joint Secretary</b> at NIT Warangal.",
+        "Curiosity as a working method: keep asking why until it clicks.",
+        "Perspective helps: most alerts are smaller than they feel."
+      ],
+      side:[["Where","NIT Warangal Astronomy Club"]],
+      stack:["Astronomy","Curiosity"] },
+    { id:"about-offscreen", row:"about", art:"amber", icon:"music",
+      title:"Off-Screen Hours", sub:"Cooking · Music · Travel",
+      meta:["Cooking","Music","Travel"], tags:["Recharge","Explore"],
+      desc:"Cooking, music, and travel keep the rest of life interesting. New places, new food, a good playlist — that is the reset button.",
+      detail:"Away from the keyboard I cook, listen to a lot of music, and travel whenever I can. Cooking is my favourite kind of systems work: ingredients, timing, taste, adjust. Travel does the opposite job, reminding me how much of the world I have not seen yet, and how much I want to.",
+      bullets:[
+        "<b>Cooking</b> — experimenting in the kitchen is debugging you can eat.",
+        "<b>Music</b> — the constant background to work and life.",
+        "<b>Travel</b> — new cities, new food, new perspective."
+      ],
+      side:[["Interests","Cooking · Music · Travel"]],
+      stack:["Cooking","Music","Travel"] },
+    { id:"about-mentoring", row:"about", art:"green", icon:"heart",
+      title:"People First, Then Systems", sub:"Mentoring · How I work",
+      meta:["Mentoring","Code reviews"], tags:["Onboarding buddy","Team habits"],
+      desc:"Onboarding buddy and mentor for interns. I believe good systems and kind teams compound together.",
+      detail:"Some of the work I am proudest of does not show up in metrics. I serve as onboarding buddy and technical mentor for interns, guiding them through distributed system design on a live enterprise platform. Rigorous reviews, patient explanations, and tests that protect everyone: that is the culture I try to build around me.",
+      bullets:[
+        "<b>Onboarding buddy and technical mentor</b> for junior engineers.",
+        "Guided interns through <b>distributed system design</b> in production.",
+        "Recognized with the <b>Department-Wide Spotlight Award (2024)</b>."
+      ],
+      side:[["Focus","Mentoring and team quality"],["Recognition","Spotlight Award, 2024"]],
+      stack:["Mentoring","Code reviews","Testing"] },
+
+    /* ---- Education & recognition ---- */
+    { id:"nit", row:"education", art:"blue", icon:"cap", badge:"2019 — 2023",
+      title:"NIT Warangal", sub:"B.Tech · Electrical & Electronics",
+      meta:["2019 — 2023","B.Tech"], tags:["NIT Warangal","Engineering foundations"],
+      desc:"B.Tech in Electrical and Electronics Engineering, National Institute of Technology, Warangal.",
+      detail:"B.Tech in Electrical and Electronics Engineering from the National Institute of Technology, Warangal, one of India's leading engineering institutes. The electrical engineering foundation is where the systems thinking started; software is where it found its home.",
+      bullets:["<b>B.Tech, Electrical and Electronics Engineering.</b>","CGPA 7.27 / 10.","Anime and Comics Club Additional Secretary; Astronomy Club Joint Secretary."],
+      side:[["Institution","National Institute of Technology, Warangal"],["Years","July 2019 — May 2023"]],
+      stack:["B.Tech","EEE"] },
+    { id:"az204", row:"education", art:"teal", icon:"award", badge:"Certified",
+      title:"Azure Developer Associate", sub:"Microsoft Certified · AZ-204",
+      meta:["Microsoft","AZ-204"], tags:["Azure development","Security","Monitoring"],
+      desc:"Microsoft Certified: Azure Developer Associate (AZ-204).",
+      detail:"Microsoft Certified: Azure Developer Associate (AZ-204), covering Azure compute, storage, security, and monitoring: the same platform my production systems run on.",
+      bullets:["Azure compute and storage solutions.","Security, identity, and access on Azure.","Monitoring, troubleshooting, and optimization."],
+      side:[["Issuer","Microsoft"],["Credential","AZ-204"]],
+      stack:["Azure","AZ-204"] },
+    { id:"spotlight-award", row:"education", art:"amber", icon:"star", badge:"2024",
+      title:"Spotlight Award", sub:"Department-Wide · 2024",
+      meta:["2024","Providence"], tags:["Reliability","Alert reduction"],
+      desc:"Department-Wide Spotlight Award (2024) for reliability improvements and production alert reduction.",
+      detail:"Recognized with the Department-Wide Spotlight Award in 2024 for reliability improvements and production alert reduction on the enterprise lifecycle platform.",
+      bullets:["Awarded for <b>reliability improvements</b> in production.","Recognized for cutting daily production exception alerts from <b>2,000+ to about 160</b>."],
+      side:[["Year","2024"],["Organisation","Providence India Global Center"]],
+      stack:["Recognition"] }
+  ];
+
+  var TOP10 = [
+    {n:"C#", a:"red", id:"sk-lang"},{n:"ASP.NET Core", a:"blue", id:"sk-backend"},
+    {n:"Azure", a:"teal", id:"sk-cloud"},{n:"React", a:"pink", id:"sk-frontend"},
+    {n:"Service Bus", a:"violet", id:"sk-cloud"},{n:"Durable Functions", a:"amber", id:"sk-cloud"},
+    {n:"TypeScript", a:"blue", id:"sk-lang"},{n:"SQL Server", a:"slate", id:"sk-db"},
+    {n:"REST APIs", a:"green", id:"sk-backend"},{n:"KQL Telemetry", a:"red", id:"lifecycle"}
+  ];
+
+  var ROWS = [
+    { id:"mylist", title:"My List", hint:"Saved by you", dynamic:true },
+    { id:"experience", title:"Professional Experience", hint:"Providence India Global Center" },
+    { id:"projects", title:"Personal Projects", hint:"Built outside work" },
+    { id:"about", title:"About Me", hint:"Beyond the resume" },
+    { id:"top10", title:"Core Technologies", hint:"The stack I build with", top10:true },
+    { id:"skills", title:"Technical Skills", hint:"Browse by category" },
+    { id:"education", title:"Education & Recognition", hint:"NIT Warangal · AZ-204 · Spotlight Award" }
+  ];
+
+  var byId = {};
+  ITEMS.forEach(function(it){ byId[it.id] = it; });
+  var myList = []; /* in-memory only, this session */
+
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  /* ================= RENDER ROWS ================= */
+  var rowsRoot = document.getElementById("rowsRoot");
+
+  function cardHTML(it){
+    var inList = myList.indexOf(it.id) !== -1;
+    var badge = it.badge ? '<span class="badge '+(it.badgeClass||"")+'">'+esc(it.badge)+'</span>' : "";
+    var meta = it.meta.map(function(m,i){
+      return i===0 ? '<span class="match">'+esc(m)+'</span>' : '<span>'+esc(m)+'</span>';
+    }).join("");
+    var tags = it.tags.map(function(t){ return "<span>"+esc(t)+"</span>"; }).join("");
+    var progress = (typeof it.progress === "number")
+      ? '<div class="progress" aria-hidden="true"><i style="width:'+it.progress+'%"></i></div><p class="progress-note">'+esc(it.progressNote||"")+'</p>' : "";
+    return ''+
+    '<article class="card" tabindex="0" role="button" data-id="'+it.id+'" data-status="'+(it.status||"")+'" '+
+      'aria-label="'+esc(it.title)+' — view details" style="--art:'+ART[it.art]+'">'+
+      '<div class="poster">'+badge+
+        '<span class="glyph" aria-hidden="true">'+icon(it.icon)+'</span>'+
+        '<h3>'+esc(it.title)+'</h3><p class="sub">'+esc(it.sub)+'</p>'+
+      '</div>'+
+      '<div class="card-body">'+
+        '<div class="card-actions">'+
+          '<button class="mini-btn play" type="button" data-act="open" aria-label="Open '+esc(it.title)+'">'+
+            '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg></button>'+
+          '<button class="mini-btn '+(inList?"in-list":"")+'" type="button" data-act="list" '+
+            'aria-label="'+(inList?"Remove from":"Add to")+' My List: '+esc(it.title)+'" aria-pressed="'+inList+'">'+
+            (inList
+              ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>'
+              : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')+
+          '</button>'+
+          '<button class="mini-btn more" type="button" data-act="open" aria-label="More details: '+esc(it.title)+'">'+
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>'+
+        '</div>'+
+        '<div class="card-meta">'+meta+'</div>'+
+        '<p class="card-desc">'+esc(it.desc)+'</p>'+
+        '<div class="card-tags">'+tags+'</div>'+progress+
+      '</div>'+
+    '</article>';
+  }
+
+  function top10HTML(t, i){
+    return ''+
+    '<article class="card top10" tabindex="0" role="button" data-id="'+t.id+'" '+
+      'aria-label="'+esc(t.n)+' — view related details" style="--art:'+ART[t.a]+'">'+
+      '<div class="top10-inner"><span class="num" aria-hidden="true">'+(i+1)+'</span>'+
+      '<div class="poster"><h3>'+esc(t.n)+'</h3><p class="sub">Core technology</p></div></div>'+
+    '</article>';
+  }
+
+  function rowHTML(row){
+    var cards = "";
+    if (row.top10) cards = TOP10.map(top10HTML).join("");
+    else if (row.dynamic) cards = myList.map(function(id){ return cardHTML(byId[id]); }).join("");
+    else cards = ITEMS.filter(function(it){ return it.row === row.id; }).map(cardHTML).join("");
+    return ''+
+    '<section class="row" id="row-'+row.id+'" data-row="'+row.id+'"'+(row.dynamic && !myList.length ? ' hidden' : '')+'>'+
+      '<div class="row-head"><h2>'+esc(row.title)+'</h2>'+
+        '<button class="explore" type="button" data-explore="'+row.id+'">Explore all ›</button>'+
+        '<span class="hint">'+esc(row.hint)+'</span></div>'+
+      '<div class="track-wrap">'+
+        '<button class="arrow prev" type="button" data-dir="-1" aria-label="Scroll '+esc(row.title)+' left">'+
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>'+
+        '<div class="track" role="list" aria-label="'+esc(row.title)+'">'+cards+'</div>'+
+        '<button class="arrow next" type="button" data-dir="1" aria-label="Scroll '+esc(row.title)+' right">'+
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>'+
+      '</div>'+
+    '</section>';
+  }
+
+  function renderRows(){
+    rowsRoot.innerHTML = ROWS.map(rowHTML).join("");
+    applySearch(currentQuery, true);
+  }
+
+  /* ================= TOAST + MY LIST ================= */
+  var toast = document.getElementById("toast"), toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2600);
+  }
+  var listCount = document.getElementById("listCount");
+  function toggleList(id){
+    var idx = myList.indexOf(id);
+    if (idx === -1){ myList.push(id); showToast("Added to My List — " + byId[id].title); }
+    else { myList.splice(idx,1); showToast("Removed from My List — " + byId[id].title); }
+    listCount.textContent = myList.length;
+    listCount.hidden = myList.length === 0;
+    renderRows();
+    syncModalListBtn(id);
+  }
+  document.getElementById("myListBtn").addEventListener("click", function(){
+    if (!myList.length){ showToast("My List is empty — tap + on any card to save it here."); return; }
+    document.getElementById("row-mylist").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+  });
+
+  /* ================= MODAL ================= */
+  var modalRoot = document.getElementById("modalRoot");
+  var lastFocus = null, openId = null;
+
+  function episodesHTML(it){
+    var siblings = ITEMS.filter(function(x){ return x.row === it.row && x.id !== it.id; });
+    if (!siblings.length) return "";
+    var label = it.row === "experience" ? "More From This Role"
+      : it.row === "projects" ? "More Personal Builds"
+      : it.row === "about" ? "About Me"
+      : it.row === "skills" ? "More Skill Categories" : "More Education & Recognition";
+    return '<h3>'+label+'</h3>' + siblings.map(function(s,i){
+      return '<div class="episode" role="button" tabindex="0" data-id="'+s.id+'" aria-label="Open '+esc(s.title)+'">'+
+        '<span class="ep-no">'+(i+1)+'</span><div><h4>'+esc(s.title)+'</h4><p>'+esc(s.desc)+'</p></div></div>';
+    }).join("");
+  }
+
+  function openModal(id){
+    var it = byId[id]; if (!it) return;
+    openId = id;
+    lastFocus = document.activeElement;
+    var inList = myList.indexOf(id) !== -1;
+    var meta = it.meta.map(function(m,i){
+      return i===0 ? '<span class="match">'+esc(m)+'</span>' : '<span>'+esc(m)+'</span>';
+    }).join("");
+    var side = it.side.map(function(f){
+      return '<p class="side-fact"><b>'+esc(f[0])+':</b> '+esc(f[1])+'</p>';
+    }).join("");
+    side += '<p class="side-fact"><b>Focus areas:</b> '+esc(it.tags.join(", "))+'</p>';
+
+    modalRoot.innerHTML =
+    '<div class="modal-backdrop" id="backdrop">'+
+      '<div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" style="--art:'+ART[it.art]+'">'+
+        '<button class="modal-close" id="modalClose" type="button" aria-label="Close details">'+
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'+
+        '<div class="modal-hero"><div class="modal-hero-content">'+
+          '<p class="featured-tag"><span class="n-mark" aria-hidden="true">H</span> '+esc(it.sub)+'</p>'+
+          '<h2 id="modalTitle">'+esc(it.title)+'</h2>'+
+          '<div class="hero-actions">'+
+            '<a class="btn play" href="mailto:hindupriyaknew@gmail.com?subject='+encodeURIComponent("About: " + it.title)+'">'+
+              '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5Z"/></svg>Ask me about this</a>'+
+            '<button class="btn info" type="button" id="modalListBtn" aria-pressed="'+inList+'">'+
+              (inList ? "✓ In My List" : "+ My List")+'</button>'+
+          '</div>'+
+        '</div></div>'+
+        '<div class="modal-body"><div class="modal-grid">'+
+          '<div><div class="modal-meta">'+meta+'</div>'+
+            '<p class="modal-desc">'+esc(it.detail)+'</p>'+
+            '<h3>Highlights</h3><ul>'+it.bullets.map(function(b){ return "<li>"+b+"</li>"; }).join("")+'</ul>'+
+          '</div>'+
+          '<div>'+side+
+            '<p class="side-fact"><b>Stack:</b></p><div class="chip-row">'+
+              it.stack.map(function(s){ return '<span class="chip">'+esc(s)+'</span>'; }).join("")+
+            '</div>'+
+          '</div>'+
+        '</div>'+episodesHTML(it)+'</div>'+
+      '</div>'+
+    '</div>';
+
+    document.body.style.overflow = "hidden";
+    var backdrop = document.getElementById("backdrop");
+    requestAnimationFrame(function(){ backdrop.classList.add("open"); });
+    document.getElementById("modalClose").focus();
+
+    backdrop.addEventListener("click", function(e){ if (e.target === backdrop) closeModal(); });
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("modalListBtn").addEventListener("click", function(){ toggleList(id); });
+    backdrop.querySelectorAll(".episode").forEach(function(ep){
+      ep.addEventListener("click", function(){ openModal(ep.getAttribute("data-id")); });
+      ep.addEventListener("keydown", function(e){
+        if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openModal(ep.getAttribute("data-id")); }
+      });
+    });
+    backdrop.addEventListener("keydown", trapKeys);
+  }
+  function syncModalListBtn(id){
+    var btn = document.getElementById("modalListBtn");
+    if (btn && openId === id){
+      var inList = myList.indexOf(id) !== -1;
+      btn.textContent = inList ? "✓ In My List" : "+ My List";
+      btn.setAttribute("aria-pressed", inList);
+    }
+  }
+  function trapKeys(e){
+    if (e.key === "Escape"){ closeModal(); return; }
+    if (e.key !== "Tab") return;
+    var focusables = modalRoot.querySelectorAll('button, a[href], [tabindex="0"]');
+    if (!focusables.length) return;
+    var first = focusables[0], last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+  function closeModal(){
+    var backdrop = document.getElementById("backdrop");
+    if (!backdrop) return;
+    backdrop.classList.remove("open");
+    document.body.style.overflow = "";
+    openId = null;
+    setTimeout(function(){ modalRoot.innerHTML = ""; }, reduced ? 0 : 240);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  /* ================= CARD + ROW INTERACTIONS ================= */
+  rowsRoot.addEventListener("click", function(e){
+    var arrow = e.target.closest(".arrow");
+    if (arrow){
+      var track = arrow.closest(".track-wrap").querySelector(".track");
+      track.scrollBy({ left: Number(arrow.getAttribute("data-dir")) * track.clientWidth * 0.82,
+                       behavior: reduced ? "auto" : "smooth" });
+      return;
+    }
+    var explore = e.target.closest("[data-explore]");
+    if (explore){
+      var rowEl = explore.closest(".row");
+      var first = rowEl.querySelector(".card");
+      if (first) openModal(first.getAttribute("data-id"));
+      return;
+    }
+    var actBtn = e.target.closest("[data-act]");
+    var card = e.target.closest(".card");
+    if (!card) return;
+    var id = card.getAttribute("data-id");
+    if (actBtn && actBtn.getAttribute("data-act") === "list"){ toggleList(id); return; }
+    openModal(id);
+  });
+  rowsRoot.addEventListener("keydown", function(e){
+    var card = e.target.closest ? e.target.closest(".card") : null;
+    if (!card || e.target !== card) return;
+    if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openModal(card.getAttribute("data-id")); }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft"){
+      e.preventDefault();
+      var cards = Array.prototype.slice.call(card.closest(".track").querySelectorAll(".card:not([hidden])"));
+      var next = cards[cards.indexOf(card) + (e.key === "ArrowRight" ? 1 : -1)];
+      if (next){ next.focus(); next.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"nearest", inline:"center"}); }
+    }
+  });
+
+  /* ================= SEARCH ================= */
+  var currentQuery = "";
+  var searchWrap = document.getElementById("searchWrap");
+  var searchBtn = document.getElementById("searchBtn");
+  var searchInput = document.getElementById("searchInput");
+  var searchStatus = document.getElementById("searchStatus");
+  var emptyNote = document.getElementById("emptyNote");
+
+  searchBtn.addEventListener("click", function(){
+    var open = searchWrap.classList.toggle("open");
+    searchBtn.setAttribute("aria-expanded", open);
+    if (open) searchInput.focus();
+    else { searchInput.value = ""; applySearch(""); }
+  });
+  searchInput.addEventListener("input", function(){ applySearch(searchInput.value); });
+  searchInput.addEventListener("keydown", function(e){
+    if (e.key === "Escape"){ searchInput.value = ""; applySearch(""); searchWrap.classList.remove("open"); searchBtn.focus(); }
+  });
+
+  function applySearch(q, silent){
+    currentQuery = (q || "").trim().toLowerCase();
+    var total = 0;
+    rowsRoot.querySelectorAll(".row").forEach(function(rowEl){
+      var rowId = rowEl.getAttribute("data-row");
+      if (rowId === "mylist" && !myList.length){ rowEl.hidden = true; return; }
+      var visible = 0;
+      rowEl.querySelectorAll(".card").forEach(function(card){
+        var it = byId[card.getAttribute("data-id")];
+        var hay = (it.title + " " + it.sub + " " + it.desc + " " + it.detail + " " + it.tags.join(" ") + " " + it.stack.join(" ")).toLowerCase();
+        var show = !currentQuery || hay.indexOf(currentQuery) !== -1;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      rowEl.hidden = visible === 0;
+      total += visible;
+    });
+    emptyNote.hidden = !(currentQuery && total === 0);
+    if (currentQuery){
+      searchStatus.hidden = false;
+      searchStatus.innerHTML = "Results for <b>“" + esc(currentQuery) + "”</b> — " + total + (total === 1 ? " title" : " titles");
+      if (!silent) document.getElementById("rows").scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    } else {
+      searchStatus.hidden = true;
+    }
+  }
+
+  /* ================= HERO: focus switcher + highlights ================= */
+  var VIEWERS = {
+    overview: "3+ years of end-to-end product development in healthcare technology. My work has helped retire 1,000+ legacy applications and 10,000+ servers, cut daily production alerts from 2,000+ to about 160, and automate secure healthcare data transfer at scale.",
+    projects: "Personal projects are where I build outside my company work. NurseWell, from an October 2024 hackathon, tackled nurse scheduling and well-being together: 70% less manual scheduling, with ML burnout prediction at 95% accuracy.",
+    experience: "At Providence I own features from API design and data modelling to the React frontend and production support. Async by design, telemetry first: multi-stage enterprise processes run as event-driven workflows with queues, orchestration, and retries, and failures are visible early."
+  };
+  var heroDesc = document.getElementById("heroDesc");
+  document.querySelectorAll("[data-viewer]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll("[data-viewer]").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      btn.setAttribute("aria-pressed","true");
+      heroDesc.textContent = VIEWERS[btn.getAttribute("data-viewer")];
+      showToast(btn.textContent);
+    });
+  });
+
+  var SPOTS = ["lifecycle","edt","registry","dab"];
+  var spotIdx = 0, spotTimer = null;
+  var spotLabel = document.getElementById("spotLabel");
+  var heroDots = document.getElementById("heroDots");
+  SPOTS.forEach(function(id, i){
+    var d = document.createElement("button");
+    d.type = "button";
+    d.setAttribute("aria-label", "Spotlight: " + byId[id].title);
+    d.setAttribute("aria-current", i === 0 ? "true" : "false");
+    d.addEventListener("click", function(){ setSpot(i); restartSpot(); });
+    heroDots.appendChild(d);
+  });
+  function setSpot(i){
+    spotIdx = (i + SPOTS.length) % SPOTS.length;
+    spotLabel.textContent = byId[SPOTS[spotIdx]].title;
+    heroDots.querySelectorAll("button").forEach(function(d, j){
+      d.setAttribute("aria-current", j === spotIdx ? "true" : "false");
+    });
+  }
+  function restartSpot(){
+    clearInterval(spotTimer);
+    if (!reduced) spotTimer = setInterval(function(){ setSpot(spotIdx + 1); }, 6000);
+  }
+  document.getElementById("spotNext").addEventListener("click", function(){ setSpot(spotIdx + 1); restartSpot(); });
+  heroDots.addEventListener("dblclick", function(){ openModal(SPOTS[spotIdx]); });
+  restartSpot();
+
+  
+
+  /* ================= TOP BAR + COPY ================= */
+  var bar = document.getElementById("topBar");
+  function onScroll(){ bar.classList.toggle("solid", window.scrollY > 24); }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  var copyBtn = document.getElementById("copyEmail");
+  var copyNote = document.getElementById("copyNote");
+  copyBtn.addEventListener("click", function(){
+    var email = "hindupriyaknew@gmail.com";
+    function done(){ copyNote.textContent = "Copied — " + email; }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = email; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); }
+      catch (err) { copyNote.textContent = email; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done, fallback);
+    else fallback();
+  });
+
+  /* ================= METRICS STRIP ================= */
+  document.querySelectorAll("[data-open-id]").forEach(function(btn){
+    btn.addEventListener("click", function(){ openModal(btn.getAttribute("data-open-id")); });
+  });
+
+  /* ================= JOURNEY TIMELINE ================= */
+  var JOURNEY = [
+    { when:"2019 — 2023", title:"NIT Warangal", where:"B.Tech, Electrical & Electronics Engineering",
+      body:"Four years at the National Institute of Technology, Warangal, studying Electrical and Electronics Engineering. Outside class I was Additional Secretary of the Anime and Comics Club and Joint Secretary of the Astronomy Club. Circuits taught me systems thinking; the clubs taught me community.",
+      tags:["B.Tech EEE","Anime/Comics Club","Astronomy Club"], open:"about-nit" },
+    { when:"July 2023", title:"Joined Providence", where:"Providence India Global Center, Hyderabad",
+      body:"Started as a software engineer building distributed enterprise applications with C#, ASP.NET Core, Azure, and React. From 2024, my flagship work became the Enterprise Application Lifecycle Management platform: a self-service centralized portal automating retirement of legacy applications and secure multi-stage decommissioning of infrastructure.",
+      tags:["C#","ASP.NET Core","Azure","React"], open:"lifecycle" },
+    { when:"Oct 2024", title:"NurseWell Hackathon", where:"Personal build · Nurse scheduling & well-being",
+      body:"Built NurseWell at a hackathon: nurse scheduling and well-being in one app. It cut manual scheduling effort by 70% and used ML burnout prediction at 95% accuracy to flag at-risk schedules early. Healthcare technology, from the staff side this time.",
+      tags:["Hackathon","70% less manual scheduling","95% burnout prediction"], open:"nursewell" },
+    { when:"2024", title:"Spotlight Award", where:"Department-Wide · Providence",
+      body:"Recognized with the Department-Wide Spotlight Award for reliability improvements, including cutting daily production exception alerts from 2,000+ to about 160 through telemetry investigation, dependency tracing, and retry design.",
+      tags:["Reliability","Alerts 2,000+ → ~160","KQL telemetry"], open:"spotlight-award" },
+    { when:"April 2025", title:"Software Engineer II", where:"Promoted at Providence",
+      body:"Promoted to Software Engineer II. Alongside owning features end to end, I mentor interns and guide them through distributed system design on a live enterprise platform.",
+      tags:["SE II","Mentoring","End-to-end ownership"], open:"about-mentoring" },
+
+  ];
+  var timeline = document.getElementById("timeline");
+  var jpWhen = document.getElementById("jpWhen"), jpTitle = document.getElementById("jpTitle"),
+      jpBody = document.getElementById("jpBody"), jpTags = document.getElementById("jpTags"),
+      jpOpen = document.getElementById("jpOpen");
+  var journeyIdx = 0;
+  JOURNEY.forEach(function(ch, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tl-btn";
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.innerHTML = '<span class="when">'+esc(ch.when)+'</span><span class="dot" aria-hidden="true"></span>'+
+      '<span><span class="what">'+esc(ch.title)+'</span><span class="where">'+esc(ch.where)+'</span></span>';
+    b.addEventListener("click", function(){ setJourney(i); });
+    timeline.appendChild(b);
+  });
+  function setJourney(i){
+    journeyIdx = i;
+    var ch = JOURNEY[i];
+    timeline.querySelectorAll(".tl-btn").forEach(function(b, j){
+      b.setAttribute("aria-pressed", j === i ? "true" : "false");
+    });
+    jpWhen.textContent = ch.when;
+    jpTitle.textContent = ch.title;
+    jpBody.textContent = ch.body;
+    jpTags.innerHTML = ch.tags.map(function(t){ return '<span class="chip">'+esc(t)+'</span>'; }).join("");
+    jpOpen.textContent = "Open: " + byId[ch.open].title;
+  }
+  jpOpen.addEventListener("click", function(){ openModal(JOURNEY[journeyIdx].open); });
+  setJourney(0);
+
+  renderRows();
+})();
+</script>
+</body>
+</html>
